@@ -22,6 +22,6 @@ Made for Thunderbird 161 on Linux.
 ## Settings the design expects
 
 - View, Density, Relaxed (`mail.uidensity` set to 2)
-- View, Font Size, 15 (`mail.uifontsize` set to 15)
+- View, Font Size, 17 (`mail.uifontsize` set to 17)
 - Cards view with three rows (`mail.threadpane.cardsview.rowcount` set to 3, the default)
 - Tab strip hidden while only one tab is open (`mail.tabs.autoHide` set to true, the default)
