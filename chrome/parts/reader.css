@@ -1,0 +1,109 @@
+/* Reader. The mail header reads top down (subject, then sender and
+   actions, then the recipients), and the mail body sits inset as its own
+   sheet. */
+
+#messageHeader {
+  --recipient-avatar-size: 36px;
+  --recipient-avatar-background-color: var(--nt-tint);
+  --recipient-avatar-color: var(--nt-on-tint);
+  row-gap: 8px !important;
+  padding: 18px 20px 10px !important;
+}
+
+/* Subject first. */
+
+#headerSubjectSecurityContainer {
+  order: -1 !important;
+}
+
+#expandedsubjectBox {
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+/* Sender. */
+
+#expandedfromBox .recipient-avatar {
+  margin-inline-end: 10px !important;
+  font-weight: 600 !important;
+}
+
+#expandedfromBox .recipient-multi-line-name {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+#expandedfromBox .recipient-multi-line-address {
+  font-size: 0.87rem !important;
+  opacity: 1 !important;
+  color: var(--nt-text-3) !important;
+}
+
+/* Names in the header get a quiet hover instead of the full accent. */
+#messageHeader .header-recipient:hover {
+  background-color: var(--nt-surface-3) !important;
+  color: inherit !important;
+}
+
+/* Recipients and date step back. */
+
+#messageHeader .message-header-row:not(#headerSenderToolbarContainer, #headerSubjectSecurityContainer) {
+  font-size: 0.87rem !important;
+  color: var(--nt-text-2) !important;
+}
+
+#messageHeader .message-header-datetime {
+  color: var(--nt-text-3) !important;
+}
+
+/* Actions: icons without frames, Reply as the one labelled tonal button,
+   Delete in the error colour and set apart. */
+
+#header-view-toolbar {
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button,
+#messageHeader .toolbarbutton-1.message-header-view-button > .toolbarbutton-menubutton-button,
+#messageHeader .toolbarbutton-1.message-header-view-button > .toolbarbutton-menubutton-dropmarker {
+  border-color: transparent !important;
+  border-radius: var(--nt-radius-control) !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button:not([is="toolbarbutton-menu-button"]) {
+  min-block-size: 32px !important;
+  padding-inline: 8px !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button:not([is="toolbarbutton-menu-button"], [disabled]):hover {
+  background-color: var(--nt-surface-3) !important;
+}
+
+#messageHeader .message-header-view-button:not(#hdrReplyButton, #hdrReplyToSenderButton, #hdrDummyReplyButton) .toolbarbutton-text {
+  display: none !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button:is(#hdrReplyButton, #hdrReplyToSenderButton, #hdrDummyReplyButton) {
+  padding-inline: 12px !important;
+  background-color: var(--nt-tonal) !important;
+  color: var(--nt-on-tonal) !important;
+  font-weight: 600 !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button:is(#hdrReplyButton, #hdrReplyToSenderButton, #hdrDummyReplyButton):not([disabled]):hover {
+  background-color: color-mix(in srgb, var(--nt-tonal) 88%, var(--nt-text)) !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button.hdrTrashButton {
+  margin-inline-start: 10px !important;
+  color: var(--nt-error) !important;
+}
+
+/* Mail body as an inset sheet with rounded corners. */
+
+browser#messagepane {
+  margin: 2px 12px 12px !important;
+  border-radius: var(--nt-radius-control) !important;
+}
