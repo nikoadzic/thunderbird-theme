@@ -3,27 +3,27 @@
    it to plain colour values and nothing else. */
 
 :root {
-  --nt-ground: #0e1415;
-  --nt-surface: #161c1d;
-  --nt-surface-2: #1b2122;
-  --nt-surface-3: #252c2d;
-  --nt-surface-4: #2f3637;
+  --nt-ground: #0a0f10;
+  --nt-surface: #1a2021;
+  --nt-surface-2: #232a2b;
+  --nt-surface-3: #2e3637;
+  --nt-surface-4: #3a4243;
 
-  --nt-text: #dee3e5;
-  --nt-text-2: #bfc8ca;
-  --nt-text-3: #899294;
+  --nt-text: #eef2f3;
+  --nt-text-2: #ccd4d6;
+  --nt-text-3: #a1abad;
 
-  --nt-outline: #3f484a;
-  --nt-outline-soft: #283031;
+  --nt-outline: #566163;
+  --nt-outline-soft: #353e40;
 
   --nt-accent: #82d3e1;
   --nt-on-accent: #00363d;
 
-  --nt-tint: #1d3a3f;
+  --nt-tint: #1b4850;
   --nt-on-tint: #9eeffd;
 
-  --nt-tonal: #334b4f;
-  --nt-on-tonal: #cde7ec;
+  --nt-tonal: #37545a;
+  --nt-on-tonal: #d5edf2;
 
   --nt-error: #ffb4ab;
 }
