@@ -1,0 +1,33 @@
+/* Palette. The colours the theme works with, derived from the source
+   colours. The mixes raise the contrast above plain Material. The window
+   ground is the darkest surface, and text and outlines are brightened. */
+
+:root {
+  --nt-ground: var(--nt-src-surface-lowest);
+  --nt-surface: var(--nt-src-surface-container);
+  --nt-surface-2: var(--nt-src-surface-high);
+  --nt-surface-3: var(--nt-src-surface-highest);
+  --nt-surface-4: color-mix(in srgb, var(--nt-src-surface-highest) 94%, var(--nt-src-on-surface));
+
+  --nt-text: color-mix(in srgb, var(--nt-src-on-surface) 50%, white);
+  --nt-text-2: color-mix(in srgb, var(--nt-src-on-surface-variant) 78%, white);
+  --nt-text-3: color-mix(in srgb, var(--nt-src-outline) 78%, white);
+
+  --nt-outline: color-mix(in srgb, var(--nt-src-outline-variant) 68%, var(--nt-src-outline));
+  --nt-outline-soft: color-mix(in srgb, var(--nt-src-outline-variant) 74%, var(--nt-src-surface-container));
+
+  --nt-accent: var(--nt-src-primary);
+  --nt-on-accent: var(--nt-src-on-primary);
+
+  /* Unread cards and count pills. A muted dark shade of the accent. */
+  --nt-tint: color-mix(in srgb, var(--nt-src-on-primary) 80%, var(--nt-src-outline));
+  --nt-on-tint: var(--nt-src-on-primary-container);
+
+  /* Tonal buttons such as New Message and Reply. */
+  --nt-tonal: color-mix(in srgb, var(--nt-src-secondary-container) 93%, var(--nt-src-primary));
+  --nt-on-tonal: color-mix(in srgb, var(--nt-src-on-secondary-container) 78%, white);
+
+  --nt-error: var(--nt-src-error);
+
+  --nt-card-selected: color-mix(in srgb, var(--nt-src-surface-high) 55%, var(--nt-src-surface-highest));
+}

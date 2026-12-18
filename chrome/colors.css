@@ -1,29 +1,26 @@
-/* Palette. A static copy of the current Noctalia colours for now.
-   This file is meant to be written by a Noctalia template later, so keep
-   it to plain colour values and nothing else. */
+/* Source colours. These are the Material colours of one Noctalia palette,
+   kept here as the default. With Noctalia set up, the template in
+   noctalia/colors.css writes colors.generated.css next to this file after
+   every wallpaper change, and that file wins. Keep this file to plain
+   colour values and nothing else. */
 
 :root {
-  --nt-ground: #0a0f10;
-  --nt-surface: #1a2021;
-  --nt-surface-2: #232a2b;
-  --nt-surface-3: #2e3637;
-  --nt-surface-4: #3a4243;
+  --nt-src-surface-lowest: #090f10;
+  --nt-src-surface-container: #1b2122;
+  --nt-src-surface-high: #252b2c;
+  --nt-src-surface-highest: #303637;
 
-  --nt-text: #eef2f3;
-  --nt-text-2: #ccd4d6;
-  --nt-text-3: #a1abad;
+  --nt-src-on-surface: #dee3e5;
+  --nt-src-on-surface-variant: #bfc8ca;
+  --nt-src-outline: #899294;
+  --nt-src-outline-variant: #3f484a;
 
-  --nt-outline: #566163;
-  --nt-outline-soft: #353e40;
+  --nt-src-primary: #82d3e1;
+  --nt-src-on-primary: #00363d;
+  --nt-src-on-primary-container: #9eeffd;
 
-  --nt-accent: #82d3e1;
-  --nt-on-accent: #00363d;
+  --nt-src-secondary-container: #334b4f;
+  --nt-src-on-secondary-container: #cde7ec;
 
-  --nt-tint: #1b4850;
-  --nt-on-tint: #9eeffd;
-
-  --nt-tonal: #37545a;
-  --nt-on-tonal: #d5edf2;
-
-  --nt-error: #ffb4ab;
+  --nt-src-error: #ffb4ab;
 }

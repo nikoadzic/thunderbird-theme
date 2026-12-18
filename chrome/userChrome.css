@@ -1,8 +1,12 @@
 /* Entry point. Thunderbird reads this file once at startup.
    Every rule in the parts needs !important, because user styles lose
-   against Thunderbird's own stylesheets otherwise. */
+   against Thunderbird's own stylesheets otherwise.
+   colors.generated.css is optional. Noctalia writes it, and without it the
+   colours in colors.css apply. */
 
 @import url("colors.css");
+@import url("colors.generated.css");
+@import url("parts/palette.css");
 @import url("parts/tokens.css");
 @import url("parts/window.css");
 @import url("parts/topbar.css");
