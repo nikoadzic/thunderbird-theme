@@ -9,6 +9,8 @@ Made for Thunderbird 161 on Linux.
 - `chrome/userChrome.css` is the entry point and only imports the other files.
 - `chrome/colors.css` holds the palette and nothing else.
 - `chrome/parts/` holds the rules, one file per area of the window.
+- `chrome/parts/narrow.css` holds the half-tile layout, used below a width of 900px.
+- `chrome/parts/hyprland.css` hides the window buttons for a tiling window manager. Remove its import on a desktop that needs them.
 
 ## Install
 
@@ -22,3 +24,4 @@ Made for Thunderbird 161 on Linux.
 - View, Density, Relaxed (`mail.uidensity` set to 2)
 - View, Font Size, 15 (`mail.uifontsize` set to 15)
 - Cards view with three rows (`mail.threadpane.cardsview.rowcount` set to 3, the default)
+- Tab strip hidden while only one tab is open (`mail.tabs.autoHide` set to true, the default)

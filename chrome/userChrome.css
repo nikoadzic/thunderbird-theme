@@ -5,6 +5,9 @@
 @import url("colors.css");
 @import url("parts/tokens.css");
 @import url("parts/window.css");
+@import url("parts/topbar.css");
 @import url("parts/panes.css");
 @import url("parts/folders.css");
 @import url("parts/cards.css");
+@import url("parts/narrow.css");
+@import url("parts/hyprland.css");

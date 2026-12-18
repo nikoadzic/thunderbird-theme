@@ -1,0 +1,7 @@
+/* For a tiling window manager, where the minimise, maximise and close
+   buttons in the top bar have no job. Remove the import of this file in
+   userChrome.css on a desktop that needs those buttons. */
+
+.titlebar-buttonbox-container {
+  display: none !important;
+}

@@ -1,0 +1,33 @@
+/* Tab strip: tabs as quiet pills on the ground, without the accent line. */
+
+#tabs-toolbar {
+  padding: 0 var(--nt-gap) var(--nt-gap) !important;
+}
+
+.tabmail-tab {
+  margin-inline-end: 4px !important;
+  border-radius: var(--nt-radius-control) !important;
+  box-shadow: none !important;
+}
+
+.tab-line {
+  display: none !important;
+}
+
+.tab-background[selected] {
+  background-color: var(--nt-surface-3) !important;
+  background-image: none !important;
+}
+
+.tabmail-tab:hover .tab-background:not([selected]) {
+  background-color: var(--nt-surface-2) !important;
+}
+
+.tabmail-tab[selected] .tab-label {
+  font-weight: 600 !important;
+}
+
+.tabmail-tab[selected] .tab-icon-image {
+  fill: color-mix(in srgb, var(--nt-accent) 20%, transparent) !important;
+  stroke: var(--nt-accent) !important;
+}

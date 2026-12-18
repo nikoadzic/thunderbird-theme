@@ -1,0 +1,93 @@
+/* Half tile. Below 900px the folder pane becomes a narrow icon column. It
+   opens over the message list while the pointer rests on it, so the folder
+   names stay reachable. */
+
+@media (max-width: 900px) {
+  /* Thunderbird keeps the pane width in an inline variable, so pin it here.
+     Dragging the splitter would have no effect, or collapse the pane. */
+
+  #paneLayout {
+    --folderPaneSplitter-width: 56px !important;
+  }
+
+  #folderPaneSplitter {
+    pointer-events: none !important;
+  }
+
+  #folderPane {
+    min-inline-size: 56px !important;
+    z-index: 3 !important;
+    transition: margin-inline-end 120ms ease !important;
+  }
+
+  /* Open after a short rest, so crossing the column does not trigger it. */
+  #folderPane:hover {
+    margin-inline-end: -220px !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
+    transition: margin-inline-end 120ms ease 250ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #folderPane {
+      transition-duration: 0s !important;
+    }
+  }
+
+  /* Header: New message as an icon button, placed first so it is the one
+     that stays visible in the column. */
+
+  #folderPaneHeaderBar {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    padding: var(--nt-gap) !important;
+  }
+
+  #folderPaneWriteMessage {
+    order: -1 !important;
+    flex: none !important;
+    inline-size: 42px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    background-position: center !important;
+  }
+
+  /* Rows: all icons in one column, names run out of view until the pane
+     opens. */
+
+  #folderTree,
+  #folderTree ul {
+    --indent: 0px !important;
+  }
+
+  #folderTree li > .container > .twisty {
+    flex: none !important;
+    inline-size: 12px !important;
+  }
+
+  #folderTree li > .container > .icon {
+    flex: none !important;
+  }
+
+  /* Keeps the count pill fully out of view while the column is closed. */
+  #folderTree li > .container > .folder-count-badge {
+    margin-inline-start: 12px !important;
+  }
+
+  /* The count is out of view in the column, so a dot marks unread folders. */
+  #folderTree li.unread:not([data-server-type]) > .container::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-block-start: 6px !important;
+    inset-inline-start: 25px !important;
+    inline-size: 7px !important;
+    block-size: 7px !important;
+    border-radius: 50% !important;
+    background-color: var(--nt-accent) !important;
+  }
+
+  /* List header: the quick filter button without its label. */
+  #threadPaneQuickFilterButton > span {
+    display: none !important;
+  }
+}
