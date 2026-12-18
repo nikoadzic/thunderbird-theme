@@ -1,0 +1,29 @@
+/* Palette. A static copy of the current Noctalia colours for now.
+   This file is meant to be written by a Noctalia template later, so keep
+   it to plain colour values and nothing else. */
+
+:root {
+  --nt-ground: #0e1415;
+  --nt-surface: #161c1d;
+  --nt-surface-2: #1b2122;
+  --nt-surface-3: #252c2d;
+  --nt-surface-4: #2f3637;
+
+  --nt-text: #dee3e5;
+  --nt-text-2: #bfc8ca;
+  --nt-text-3: #899294;
+
+  --nt-outline: #3f484a;
+  --nt-outline-soft: #283031;
+
+  --nt-accent: #82d3e1;
+  --nt-on-accent: #00363d;
+
+  --nt-tint: #1d3a3f;
+  --nt-on-tint: #9eeffd;
+
+  --nt-tonal: #334b4f;
+  --nt-on-tonal: #cde7ec;
+
+  --nt-error: #ffb4ab;
+}

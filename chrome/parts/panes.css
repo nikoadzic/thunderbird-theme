@@ -1,0 +1,43 @@
+/* The mail tab: folder pane, message list and reader as three floating
+   panels on the window ground. */
+
+#paneLayout {
+  box-sizing: border-box !important;
+  background-color: var(--nt-ground) !important;
+  padding: 0 var(--nt-gap) var(--nt-gap) 0 !important;
+}
+
+#folderPane,
+#threadPane,
+#messagePane,
+#accountCentralBrowser {
+  background-color: var(--nt-surface) !important;
+  border: 1px solid var(--nt-outline-soft) !important;
+  border-radius: var(--nt-radius-panel) !important;
+}
+
+/* The splitters become the gaps between the panels and stay draggable.
+   A collapsed splitter keeps Thunderbird's own zero width. */
+
+#paneLayout > hr[is="pane-splitter"]:not(.splitter-collapsed) {
+  --splitter-content-size: var(--nt-gap) !important;
+  --splitter-occupy-size: var(--nt-gap) !important;
+  border-color: transparent !important;
+}
+
+/* Pane headers sit on the panel without their own fill or divider. */
+
+#folderPaneHeaderBar,
+.list-header-bar {
+  background-color: transparent !important;
+  border-block-end-color: transparent !important;
+}
+
+/* On a wide window the message list never gets narrower than this, however
+   wide the reader was dragged. Narrow windows keep Thunderbird's own limit. */
+
+@media (min-width: 1100px) {
+  #threadPane {
+    min-inline-size: 400px !important;
+  }
+}

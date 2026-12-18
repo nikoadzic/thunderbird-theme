@@ -1,0 +1,117 @@
+/* Message cards. Read cards sit flat on the panel, unread cards are tinted,
+   the open card gets an accent ring. Thunderbird sets the row height itself
+   from density and font size, so nothing here changes heights. */
+
+#threadTree[rows="thread-card"] .card-layout {
+  --nt-card-fill: transparent;
+  --nt-card-ring: transparent;
+  --nt-card-ring-width: 2px;
+}
+
+/* Pointer over a card. */
+#threadTree[rows="thread-card"] .card-layout:hover {
+  --nt-card-fill: var(--nt-surface-2);
+}
+
+/* Keyboard cursor on a card that is not selected. */
+#threadTree[rows="thread-card"] tbody:is(:focus, :focus-within) .card-layout.current {
+  --nt-card-ring: var(--nt-outline);
+  --nt-card-ring-width: 1px;
+}
+
+/* Selected. The ring is grey while the keyboard is in another pane, and
+   thicker on the card that holds the cursor. */
+#threadTree[rows="thread-card"] .card-layout.selected {
+  --nt-card-fill: var(--nt-card-selected);
+  --nt-card-ring: var(--nt-text-3);
+  --nt-card-ring-width: 1px;
+}
+
+#threadTree[rows="thread-card"] .card-layout.selected.current {
+  --nt-card-ring-width: 2px;
+}
+
+#threadTree[rows="thread-card"] tbody:is(:focus, :focus-within) .card-layout.selected {
+  --nt-card-ring: var(--nt-accent);
+}
+
+/* Unread keeps its tint in every state. */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] {
+  --nt-card-fill: var(--nt-tint);
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"]:hover {
+  --nt-card-fill: color-mix(in srgb, var(--nt-tint) 90%, var(--nt-text));
+}
+
+/* The card itself. */
+
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="thread-children"]) > td {
+  padding-inline: var(--nt-gap) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout > td > .card-container {
+  grid-template-columns: 1fr !important;
+  padding-inline: 10px !important;
+  background-color: var(--nt-card-fill) !important;
+  border-color: transparent !important;
+  border-radius: var(--nt-radius-control) !important;
+  box-shadow: inset 0 0 0 var(--nt-card-ring-width) var(--nt-card-ring) !important;
+}
+
+/* No unread dot, the tint carries that. */
+#threadTree[rows="thread-card"] .card-layout .read-status-column {
+  display: none !important;
+}
+
+/* Type. Only the sender of an unread mail is bold. */
+
+#threadTree[rows="thread-card"] tbody .card-layout[data-properties~="unread"] {
+  font-weight: 400 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout .card-container .sender {
+  padding-inline-start: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  color: var(--nt-text) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .sender {
+  font-weight: 700 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout .card-container .thread-card-subject-container {
+  padding-inline-start: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout .card-container .subject {
+  font-weight: 400 !important;
+  color: var(--nt-text-2) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .subject {
+  color: var(--nt-text) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"][data-properties~="new"] .card-container .subject {
+  color: var(--nt-on-tint) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout .card-container .date {
+  font-size: 0.87rem !important;
+  opacity: 1 !important;
+  color: var(--nt-text-3) !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .date {
+  color: var(--nt-text-2) !important;
+}
+
+/* Details. The star shows on starred mails, the star and the card menu of
+   any other mail appear while the pointer is over the card. */
+
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="flagged"], :hover) .button-star,
+#threadTree[rows="thread-card"] .card-layout:not(:hover) .tree-button-more {
+  opacity: 0 !important;
+}

@@ -1,0 +1,10 @@
+/* Entry point. Thunderbird reads this file once at startup.
+   Every rule in the parts needs !important, because user styles lose
+   against Thunderbird's own stylesheets otherwise. */
+
+@import url("colors.css");
+@import url("parts/tokens.css");
+@import url("parts/window.css");
+@import url("parts/panes.css");
+@import url("parts/folders.css");
+@import url("parts/cards.css");

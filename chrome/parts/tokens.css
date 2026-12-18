@@ -1,0 +1,102 @@
+/* Thunderbird's own design tokens, pointed at the palette. Buttons, menus,
+   fields and panes derive their colours from these, so most of the
+   interface follows without further rules. */
+
+:root {
+  --nt-gap: 6px;
+  --nt-radius-panel: 10px;
+  --nt-radius-control: 8px;
+  --nt-card-selected: #1f2627;
+  --nt-folder-font-size: 1.15rem;
+}
+
+:root,
+:host {
+  /* Surfaces, text and borders (older token set). */
+  --layout-background-0: var(--nt-surface) !important;
+  --layout-background-1: var(--nt-surface) !important;
+  --layout-background-2: var(--nt-surface-2) !important;
+  --layout-background-3: var(--nt-surface-3) !important;
+  --layout-background-4: var(--nt-surface-4) !important;
+  --layout-color-0: var(--nt-text) !important;
+  --layout-color-1: var(--nt-text) !important;
+  --layout-color-2: var(--nt-text-2) !important;
+  --layout-color-3: var(--nt-text-3) !important;
+  --layout-border-0: var(--nt-outline-soft) !important;
+  --layout-border-1: var(--nt-outline) !important;
+  --layout-border-2: var(--nt-outline) !important;
+
+  /* Surfaces, text and borders (newer token set). */
+  --color-surface-lower: var(--nt-ground) !important;
+  --color-surface-base: var(--nt-surface) !important;
+  --color-surface-subtle: var(--nt-surface-2) !important;
+  --color-surface-raised: var(--nt-surface-2) !important;
+  --color-surface-deep: var(--nt-surface-3) !important;
+  --color-surface-border: var(--nt-outline-soft) !important;
+  --color-surface-border-intense: var(--nt-outline) !important;
+  --color-text-base: var(--nt-text) !important;
+  --color-text-secondary: var(--nt-text-2) !important;
+  --color-text-muted: var(--nt-text-3) !important;
+  --color-text-disabled: var(--nt-outline) !important;
+  --color-text-base-inverted: var(--nt-on-accent) !important;
+  --color-text-brand: var(--nt-accent) !important;
+  --color-text-highlight: var(--nt-accent) !important;
+  --color-text-critical: var(--nt-error) !important;
+  --color-primary-default: var(--nt-accent) !important;
+  --color-primary-hover: color-mix(in srgb, var(--nt-accent) 88%, white) !important;
+  --color-primary-pressed: color-mix(in srgb, var(--nt-accent) 80%, black) !important;
+  --color-primary-soft: var(--nt-tint) !important;
+
+  /* Accent. */
+  --selected-item-color: var(--nt-accent) !important;
+  --selected-item-text-color: var(--nt-on-accent) !important;
+  --link-color: var(--nt-accent) !important;
+  --link-color-active: var(--nt-on-tint) !important;
+  --new-folder-color: var(--nt-on-tint) !important;
+  --new-subject-color: var(--nt-on-tint) !important;
+  --new-color: var(--nt-on-tint) !important;
+  --unread-color: var(--nt-text) !important;
+
+  /* Shapes. */
+  --button-border-radius: var(--nt-radius-control) !important;
+  --listbox-border-radius: var(--nt-radius-control) !important;
+
+  /* Message list. Thunderbird hard codes black here in dark mode. */
+  --tree-view-bg: var(--nt-surface) !important;
+  --tree-pane-background: var(--nt-surface) !important;
+  --tree-view-color: var(--nt-text) !important;
+
+  /* Folder rows: a neutral fill for the selected folder, no borders. */
+  --list-container-border: transparent !important;
+  --list-container-background-hover: var(--nt-surface-2) !important;
+  --list-container-border-hover: transparent !important;
+  --list-container-background-selected: var(--nt-surface-3) !important;
+  --list-container-border-selected: transparent !important;
+  --list-container-background-selected-current: var(--nt-surface-3) !important;
+  --list-container-border-selected-current: transparent !important;
+  --list-container-background-selected-focused: var(--nt-surface-3) !important;
+  --list-container-border-selected-focused: transparent !important;
+  --list-container-background-selected-current-focused: var(--nt-surface-3) !important;
+  --list-container-border-selected-current-focused: transparent !important;
+
+  /* Count pills in the folder pane. */
+  --folderpane-unread-count-background: var(--nt-tint) !important;
+  --folderpane-unread-count-text: var(--nt-on-tint) !important;
+  --folderpane-unread-new-count-background: var(--nt-tint) !important;
+  --folderpane-total-count-background: var(--nt-surface-3) !important;
+  --folderpane-total-count-text: var(--nt-text-2) !important;
+
+  /* Search field in the top bar. */
+  --search-bar-background: var(--nt-surface-2) !important;
+  --search-bar-focus-background: var(--nt-surface-2) !important;
+  --search-bar-border-color: var(--nt-outline-soft) !important;
+
+  /* Spaces rail and tab strip. */
+  --spaces-bg-color: var(--nt-surface) !important;
+  --spaces-bg-image: none !important;
+  --spaces-button-active-bg-color: var(--nt-surface-3) !important;
+  --spaces-button-active-text-color: var(--nt-accent) !important;
+  --tabs-toolbar-background-color: transparent !important;
+  --tabs-toolbar-box-shadow: none !important;
+  --chrome-content-separator-color: transparent !important;
+}

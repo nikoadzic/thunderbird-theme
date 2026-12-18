@@ -1,0 +1,56 @@
+/* Folder pane. */
+
+/* New message as a quiet tonal button instead of the bright accent. */
+
+#folderPaneWriteMessage {
+  flex: 1 !important;
+  background-color: var(--nt-tonal) !important;
+  color: var(--nt-on-tonal) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#folderPaneWriteMessage:hover:not([disabled]) {
+  background-color: color-mix(in srgb, var(--nt-tonal) 88%, var(--nt-text)) !important;
+}
+
+/* Rows. */
+
+#folderTree li > .container {
+  margin-inline: var(--nt-gap) !important;
+}
+
+#folderTree li:not([data-server-type]) > .container {
+  min-block-size: 34px !important;
+}
+
+/* Larger folder and account names, with space above each further account. */
+
+#folderTree li:not([data-server-type]) > .container > .name {
+  font-size: var(--nt-folder-font-size) !important;
+  font-weight: 500 !important;
+}
+
+#folderTree li.unread:not([data-server-type]) > .container > .name {
+  font-weight: 700 !important;
+}
+
+#folderTree li[data-server-type] > .container > .name {
+  font-size: var(--nt-folder-font-size) !important;
+  font-weight: 600 !important;
+}
+
+#folderTree li[data-server-type]:not(:first-of-type) > .container {
+  margin-block-start: 15px !important;
+}
+
+/* Folder icons in one neutral colour, the selected folder in the accent.
+   Busy and error states keep Thunderbird's own colours. */
+
+#folderTree li:not([data-server-type], [data-has-error="true"], [data-is-busy="true"], .tls-error) > .container > .icon {
+  --icon-color: var(--nt-text-2) !important;
+}
+
+#folderTree li.selected:not([data-server-type], [data-has-error="true"], [data-is-busy="true"], .tls-error) > .container > .icon {
+  --icon-color: var(--nt-accent) !important;
+}

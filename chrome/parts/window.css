@@ -1,0 +1,41 @@
+/* Main window: one dark ground, with the top bar and the spaces rail
+   sitting on it. */
+
+#messengerWindow,
+#messengerBody {
+  background-color: var(--nt-ground) !important;
+}
+
+/* Left gap for every tab, with or without the spaces rail. */
+#messengerBody {
+  padding-inline-start: var(--nt-gap) !important;
+}
+
+#navigation-toolbox {
+  background-color: var(--nt-ground) !important;
+  color: var(--nt-text) !important;
+  border: none !important;
+}
+
+unified-toolbar {
+  border-block-end-color: transparent !important;
+}
+
+/* Spaces rail as a floating panel. It is fixed to the window edge, so the
+   rest of the window is pushed in by its width plus the gaps. */
+
+.spaces-toolbar:not([hidden]) {
+  inset-block: var(--nt-gap) !important;
+  inset-inline-start: var(--nt-gap) !important;
+  border: 1px solid var(--nt-outline-soft) !important;
+  border-radius: var(--nt-radius-panel) !important;
+}
+
+.spaces-toolbar:not([hidden]) ~ #messengerBody,
+:root:not(.customizingUnifiedToolbar) .spaces-toolbar:not([hidden]) ~ #navigation-toolbox #titlebar {
+  margin-inline-start: calc(var(--spaces-total-width) + 1px + var(--nt-gap)) !important;
+}
+
+:root:not(.customizingUnifiedToolbar) .spaces-toolbar:not([hidden]) ~ #navigation-toolbox #unifiedToolbarContainer {
+  inline-size: calc(100vw - var(--spaces-total-width) - 1px - var(--nt-gap)) !important;
+}
